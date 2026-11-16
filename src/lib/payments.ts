@@ -5,15 +5,41 @@ export const PAYMENT_METHODS: {
   label: string;
   hint: string;
 }[] = [
-  { id: "efectivo", label: "Efectivo", hint: "Pago en punto / contra entrega según acuerdo." },
-  { id: "tarjeta", label: "Tarjeta", hint: "Datáfono presencial (crédito/débito)." },
-  { id: "sistecredito", label: "Sistecrédito", hint: "Financiación con aprobación Sistecrédito." },
-  { id: "nequi", label: "Nequi", hint: "Transferencia a Nequi — te confirmamos el número por WhatsApp." },
-  { id: "daviplata", label: "Daviplata", hint: "Transferencia a Daviplata — datos por WhatsApp." },
-  { id: "nu", label: "Nu", hint: "Transferencia a cuenta Nu." },
-  { id: "transferencia", label: "Bancos", hint: "Transferencia bancaria tradicional." },
-  { id: "llaves", label: "Llaves", hint: "Pago con llave Bre-B / llaves interbancarias." },
-  { id: "bre-b", label: "Bre-B", hint: "Pago inmediato Bre-B." },
+  {
+    id: "nequi",
+    label: "Nequi",
+    hint: "Transferencia a Nequi. Te confirmamos el número por WhatsApp.",
+  },
+  {
+    id: "daviplata",
+    label: "Daviplata",
+    hint: "Transferencia a Daviplata. Te enviamos los datos por WhatsApp.",
+  },
+  {
+    id: "llaves",
+    label: "Llaves / Bre-B",
+    hint: "Es el mismo medio: llave Bre-B para pago inmediato.",
+  },
+  {
+    id: "nu",
+    label: "Nu",
+    hint: "Transferencia a cuenta Nu. No es una transferencia bancaria tradicional.",
+  },
+  {
+    id: "transferencia",
+    label: "Bancos",
+    hint: "Transferencia a cuenta bancaria. Te pasamos los datos por WhatsApp.",
+  },
+  {
+    id: "tarjeta",
+    label: "Tarjeta por link",
+    hint: "Crédito o débito solo con link de pago. No tenemos datáfono.",
+  },
+  {
+    id: "sistecredito",
+    label: "Sistecrédito",
+    hint: "Financiación sujeta a aprobación de Sistecrédito.",
+  },
 ];
 
 export function paymentLabel(id: PaymentMethodId): string {

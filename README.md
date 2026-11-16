@@ -44,5 +44,5 @@ Salida: `android/app/build/outputs/apk/debug/app-debug.apk`
 ## Contacto marca
 
 - Instagram: [@Computerxcol](https://instagram.com/Computerxcol)
-- Facebook: ComputerX
-- WhatsApp: 3005303130 / 3006902653
+- Facebook: [ComputerXcol](https://www.facebook.com/ComputerXcol)
+- WhatsApp: 3005303130 / 3159307284

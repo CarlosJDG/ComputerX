@@ -22,12 +22,10 @@ export type CartItem = {
 };
 
 export type PaymentMethodId =
-  | "efectivo"
   | "tarjeta"
   | "sistecredito"
   | "nequi"
   | "daviplata"
   | "nu"
   | "transferencia"
-  | "llaves"
-  | "bre-b";
+  | "llaves";

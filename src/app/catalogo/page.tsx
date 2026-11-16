@@ -1,50 +1,59 @@
-import { Suspense } from "react";
-import { CatalogFilters } from "@/components/catalog-filters";
+import { CategoryNav } from "@/components/category-nav";
 import { ProductCard } from "@/components/product-card";
 import { categoryLabel } from "@/lib/format";
-import { getCategories, getProductsByCategory } from "@/lib/products";
+import { getCategoryCounts, searchProducts } from "@/lib/products";
 
 export const metadata = {
   title: "Catálogo",
 };
 
 type Props = {
-  searchParams: Promise<{ categoria?: string }>;
+  searchParams: Promise<{ categoria?: string; q?: string }>;
 };
 
 export default async function CatalogoPage({ searchParams }: Props) {
-  const { categoria } = await searchParams;
-  const categories = getCategories();
-  const products = getProductsByCategory(categoria);
+  const { categoria, q } = await searchParams;
+  const query = (q ?? "").trim();
+  const categories = getCategoryCounts();
+  const products = searchProducts(query, categoria);
   const title =
     categoria && categoria !== "todas"
       ? categoryLabel(categoria)
       : "Todo el catálogo";
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-semibold tracking-wide">
           Catálogo
         </h1>
         <p className="mt-2 text-cx-muted">
-          {title} · {products.length} producto{products.length === 1 ? "" : "s"}
+          {title}
+          {query ? ` · “${query}”` : ""} · {products.length} producto
+          {products.length === 1 ? "" : "s"}
         </p>
       </div>
 
-      <Suspense fallback={<div className="h-10 animate-pulse rounded-lg bg-white/5" />}>
-        <CatalogFilters categories={categories} />
-      </Suspense>
+      <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
+        <CategoryNav
+          categories={categories}
+          current={categoria && categoria !== "todas" ? categoria : ""}
+          query={query}
+        />
 
-      {products.length === 0 ? (
-        <p className="text-cx-muted">No hay productos en esta categoría.</p>
-      ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      )}
+        {products.length === 0 ? (
+          <p className="text-cx-muted">
+            No hay productos con esa búsqueda. Prueba otra referencia o entra a
+            una categoría.
+          </p>
+        ) : (
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-3 xl:gap-4">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

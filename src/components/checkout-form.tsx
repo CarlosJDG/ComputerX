@@ -11,6 +11,8 @@ export function CheckoutForm() {
   const { items, total, clear } = useCart();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [address, setAddress] = useState("");
   const [payment, setPayment] = useState<PaymentMethodId>("nequi");
   const [notes, setNotes] = useState("");
 
@@ -20,6 +22,8 @@ export function CheckoutForm() {
     const message = buildOrderMessage({
       customerName: name.trim(),
       phone: phone.trim(),
+      email: email.trim(),
+      address: address.trim(),
       payment,
       notes: notes.trim(),
       items,
@@ -89,6 +93,28 @@ export function CheckoutForm() {
             onChange={(e) => setPhone(e.target.value)}
             className="mt-1 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 outline-none focus:border-cx-cyan"
             placeholder="300..."
+            inputMode="tel"
+          />
+        </label>
+        <label className="block text-sm">
+          <span className="text-cx-muted">Correo (opcional)</span>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="mt-1 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 outline-none focus:border-cx-cyan"
+            placeholder="tucorreo@email.com"
+            autoComplete="email"
+          />
+        </label>
+        <label className="block text-sm">
+          <span className="text-cx-muted">Dirección (opcional)</span>
+          <input
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            className="mt-1 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 outline-none focus:border-cx-cyan"
+            placeholder="Ciudad, barrio y dirección de entrega"
+            autoComplete="street-address"
           />
         </label>
         <fieldset>
@@ -125,14 +151,13 @@ export function CheckoutForm() {
             onChange={(e) => setNotes(e.target.value)}
             rows={3}
             className="mt-1 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 outline-none focus:border-cx-cyan"
-            placeholder="Ciudad, horario, referencias..."
+            placeholder="Horario, referencias u otro detalle"
           />
         </label>
         <p className="rounded-xl border border-cx-purple/30 bg-cx-purple/10 px-3 py-3 text-xs leading-relaxed text-cx-muted">
-          Al confirmar se abre WhatsApp con tu pedido. Te enviaremos los datos
-          exactos de Nequi, Daviplata, Nu, bancos, llaves o Bre-B. No hay cobro
-          con tarjeta en línea en esta versión; tarjeta y Sistecrédito se
-          coordinan presencialmente o por chat.
+          Al confirmar se abre WhatsApp con tu pedido. Te enviamos los datos de
+          Nequi, Daviplata, llaves Bre-B, Nu o bancos. La tarjeta se cobra con
+          link de pago, no con datáfono. No manejamos contraentrega en efectivo.
         </p>
         <button
           type="submit"

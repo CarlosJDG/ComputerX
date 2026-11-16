@@ -39,23 +39,37 @@ export function CartLines() {
               {item.name}
             </Link>
             <p className="mt-1 text-sm text-cx-cyan">{formatCOP(item.price)}</p>
-            <div className="mt-2 flex items-center gap-2">
-              <label className="flex items-center gap-2 text-xs text-cx-muted">
-                Cant.
-                <input
-                  type="number"
-                  min={1}
-                  value={item.qty}
-                  onChange={(e) =>
-                    setQty(item.productId, Math.max(1, Number(e.target.value) || 1))
-                  }
-                  className="w-16 rounded-lg border border-white/10 bg-black/30 px-2 py-1 text-white"
-                />
-              </label>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  aria-label="Reducir cantidad"
+                  disabled={item.qty <= 1}
+                  onClick={() => setQty(item.productId, item.qty - 1)}
+                  className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 bg-black/30 text-xl text-white transition hover:border-cx-cyan/50 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  −
+                </button>
+                <span
+                  className="grid h-11 min-w-11 place-items-center rounded-xl border border-white/10 bg-black/20 px-2 font-display text-base text-white"
+                  aria-live="polite"
+                  aria-label={`Cantidad ${item.qty}`}
+                >
+                  {item.qty}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Aumentar cantidad"
+                  onClick={() => setQty(item.productId, item.qty + 1)}
+                  className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 bg-black/30 text-xl text-white transition hover:border-cx-cyan/50"
+                >
+                  +
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => removeItem(item.productId)}
-                className="text-xs text-red-300 hover:underline"
+                className="h-11 rounded-xl border border-red-400/40 px-4 text-sm font-medium text-red-200 transition hover:bg-red-500/10"
               >
                 Quitar
               </button>

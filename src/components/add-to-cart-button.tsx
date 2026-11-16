@@ -7,9 +7,11 @@ import type { Product } from "@/lib/types";
 export function AddToCartButton({
   product,
   className = "",
+  label = "Agregar al carrito",
 }: {
   product: Product;
   className?: string;
+  label?: string;
 }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
@@ -24,7 +26,7 @@ export function AddToCartButton({
       }}
       className={`rounded-xl bg-cx-cyan px-5 py-3 font-display text-sm font-semibold tracking-wide text-cx-bg transition hover:bg-white ${className}`}
     >
-      {added ? "Agregado ✓" : "Agregar al carrito"}
+      {added ? "Agregado" : label}
     </button>
   );
 }

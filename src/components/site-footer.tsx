@@ -12,8 +12,11 @@ export function SiteFooter() {
             COMPUTER
             <span className="text-cx-cyan">X</span>
           </p>
-          <p className="mt-3 max-w-xs text-base text-cx-muted">
-            PCs, componentes, celulares y soporte técnico en {STORE.cities}.
+          <p className="mt-2 text-base text-cx-muted">
+            Transformando tu vida digital
+          </p>
+          <p className="mt-2 max-w-xs text-base text-cx-muted">
+            PCs, componentes y servicio técnico en {STORE.cities}.
           </p>
           <a
             href={`mailto:${STORE.email}`}

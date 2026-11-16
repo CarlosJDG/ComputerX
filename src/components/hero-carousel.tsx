@@ -119,12 +119,21 @@ export function HeroCarousel() {
 
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <p className="text-xs font-semibold tracking-[0.22em] text-cx-cyan uppercase">
+            <h1 className="font-display text-4xl font-bold tracking-[0.12em] text-white sm:text-5xl">
+              COMPUTER
+              <span className="bg-gradient-to-b from-white to-cx-cyan bg-clip-text text-transparent">
+                X
+              </span>
+            </h1>
+            <p className="mt-2 text-xs tracking-[0.22em] text-white uppercase sm:text-sm">
+              Transformando tu vida digital
+            </p>
+            <p className="mt-6 text-xs font-semibold tracking-[0.22em] text-cx-cyan uppercase">
               {slide.kicker}
             </p>
-            <h1 className="mt-3 max-w-xl font-display text-3xl font-semibold leading-tight text-white sm:text-5xl">
+            <h2 className="mt-3 max-w-xl font-display text-2xl font-semibold leading-tight text-white sm:text-4xl">
               {slide.title}
-            </h1>
+            </h2>
             <p className="mt-4 max-w-xl text-base text-cx-muted sm:text-lg">
               {slide.text}
             </p>

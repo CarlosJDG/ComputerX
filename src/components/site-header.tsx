@@ -103,7 +103,7 @@ export function SiteHeader({
                 </span>
               </span>
               <span className="hidden text-[10px] tracking-[0.12em] text-cx-muted uppercase sm:block">
-                PCs, componentes y servicio
+                Transformando tu vida digital
               </span>
             </span>
           </Link>

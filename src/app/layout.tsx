@@ -21,14 +21,14 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "ComputerX — PCs, componentes y servicio técnico",
+    default: "ComputerX — Transformando tu vida digital",
     template: "%s · ComputerX",
   },
   description:
-    "ComputerX vende PCs, componentes, celulares y periféricos en Ocaña y Bogotá. Ensamble, mantenimiento y pedidos por WhatsApp.",
+    "ComputerX. Transformando tu vida digital. PCs, componentes, celulares y servicio técnico en Ocaña y Bogotá. Pedidos por WhatsApp.",
   openGraph: {
     title: "ComputerX",
-    description: "PCs, componentes originales y servicio técnico en Colombia.",
+    description: "Transformando tu vida digital",
     locale: "es_CO",
     type: "website",
   },

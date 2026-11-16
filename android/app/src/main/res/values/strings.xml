@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ComputerX</string>
+    <string name="title_activity_main">ComputerX</string>
+    <string name="package_name">com.computerx.app</string>
+    <string name="custom_url_scheme">com.computerx.app</string>
+</resources>

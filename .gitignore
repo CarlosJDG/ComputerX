@@ -41,3 +41,12 @@ next-env.d.ts
 
 # large source archives (keep extracted assets in public/)
 PRODUCTOS PARA VENDER.rar
+
+# Capacitor / Android build outputs (el proyecto android/ sí se versiona)
+/android/app/build/
+/android/.gradle/
+/android/local.properties
+/android/captures/
+*.apk
+*.aab
+*.ap_

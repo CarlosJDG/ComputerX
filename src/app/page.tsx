@@ -165,13 +165,14 @@ export default function HomePage() {
       </section>
 
       <section className="overflow-hidden rounded-3xl border border-white/10">
-        <div className="grid md:grid-cols-2">
-          <div className="relative min-h-56">
+        <div className="grid md:grid-cols-2 md:items-center">
+          <div className="relative flex items-center justify-center bg-black/25">
             <Image
               src="/brand/medios-pago.jpg"
               alt="Medios de pago ComputerX"
-              fill
-              className="object-cover object-top"
+              width={723}
+              height={904}
+              className="h-auto w-full object-contain"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>

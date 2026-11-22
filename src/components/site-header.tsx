@@ -55,23 +55,27 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="border-b border-white/10 bg-[#07101f] px-3 py-2 text-center text-[11px] leading-relaxed text-cx-muted sm:text-xs">
-        Envíos asegurados a toda Colombia
-        <span className="mx-1.5 text-white/25">|</span>
-        Garantía directa en componentes y ensambles
-        <span className="mx-1.5 text-white/25">|</span>
-        Ventas y asesoría:{" "}
-        {WHATSAPP_LINES.map((line, index) => (
-          <span key={line.phone}>
-            {index > 0 ? " – " : null}
-            <a
-              className="text-cx-cyan hover:underline"
-              href={whatsappLink("Hola ComputerX, quiero asesoría.", line.phone)}
-            >
-              {line.handle} {formatPhone(line.phone)}
-            </a>
-          </span>
-        ))}
+      <div className="border-b border-white/10 bg-[#07101f] px-3 py-2">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-2 sm:flex-row sm:flex-wrap sm:gap-x-4">
+          <p className="text-center text-[11px] leading-relaxed text-cx-muted sm:text-xs">
+            Envíos asegurados a toda Colombia
+            <span className="mx-1.5 text-white/25">|</span>
+            Garantía directa en componentes y ensambles
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {WHATSAPP_LINES.map((line) => (
+              <a
+                key={line.phone}
+                href={whatsappLink("Hola ComputerX, quiero asesoría.", line.phone)}
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] transition hover:border-cx-cyan/40 sm:text-xs"
+              >
+                <span className="font-semibold tracking-wide text-white">{line.handle}</span>
+                <span className="h-3 w-px bg-white/20" aria-hidden="true" />
+                <span className="tabular-nums text-cx-cyan">{formatPhone(line.phone)}</span>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="border-b border-white/5 bg-[#05070f]/90 backdrop-blur-xl">
@@ -178,17 +182,14 @@ export function SiteHeader({
                 </span>
               ) : null}
             </Link>
-            {WHATSAPP_LINES.map((line) => (
-              <a
-                key={line.phone}
-                href={whatsappLink("Hola ComputerX, quiero asesoría.", line.phone)}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-[#25D366] px-3 py-1.5 text-sm font-semibold text-[#05210f]"
-              >
-                {line.handle}
-              </a>
-            ))}
+            <a
+              href={whatsappLink("Hola ComputerX, quiero asesoría.")}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-[#25D366] px-3 py-1.5 text-sm font-semibold text-[#05210f]"
+            >
+              WhatsApp
+            </a>
           </nav>
         </div>
       </div>

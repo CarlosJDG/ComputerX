@@ -183,9 +183,22 @@ export function SiteHeader({
               ) : null}
             </Link>
             <a
-              href={whatsappLink("Hola ComputerX, quiero asesoría.")}
+              href={whatsappLink(
+                "Hola ComputerX, quiero asesoría.",
+                WHATSAPP_LINES[0].phone,
+              )}
               target="_blank"
               rel="noreferrer"
+              onClick={() => {
+                const message = "Hola ComputerX, quiero asesoría.";
+                for (const line of WHATSAPP_LINES.slice(1)) {
+                  window.open(
+                    whatsappLink(message, line.phone),
+                    "_blank",
+                    "noopener,noreferrer",
+                  );
+                }
+              }}
               className="rounded-full bg-[#25D366] px-3 py-1.5 text-sm font-semibold text-[#05210f]"
             >
               WhatsApp

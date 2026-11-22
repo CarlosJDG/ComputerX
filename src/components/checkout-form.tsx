@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { useCart } from "@/lib/cart-context";
 import { PAYMENT_METHODS } from "@/lib/payments";
 import type { PaymentMethodId } from "@/lib/types";
-import { buildOrderMessage, whatsappLink } from "@/lib/whatsapp";
+import { buildOrderMessage, formatPhone, WHATSAPP_LINES, whatsappLink } from "@/lib/whatsapp";
 import { formatCOP } from "@/lib/format";
 
 export function CheckoutForm() {
@@ -16,9 +16,13 @@ export function CheckoutForm() {
   const [payment, setPayment] = useState<PaymentMethodId>("nequi");
   const [notes, setNotes] = useState("");
 
-  function onSubmit(e: FormEvent) {
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!items.length) return;
+    const submitter = (e.nativeEvent as SubmitEvent).submitter;
+    const chosen = submitter instanceof HTMLButtonElement ? submitter.value : "";
+    const target =
+      WHATSAPP_LINES.find((line) => line.phone === chosen) ?? WHATSAPP_LINES[0];
     const message = buildOrderMessage({
       customerName: name.trim(),
       phone: phone.trim(),
@@ -28,7 +32,7 @@ export function CheckoutForm() {
       notes: notes.trim(),
       items,
     });
-    const url = whatsappLink(message);
+    const url = whatsappLink(message, target.phone);
     fetch("/api/pedido", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -173,15 +177,28 @@ export function CheckoutForm() {
           />
         </label>
         <p className="rounded-xl border border-cx-purple/30 bg-cx-purple/10 px-3 py-3 text-xs leading-relaxed text-cx-muted">
-          Al confirmar se abre WhatsApp con tu pedido. La tarjeta se cobra con
-          link de pago. No manejamos contraentrega en efectivo.
+          Elige cuál WhatsApp recibe el pedido. La tarjeta se cobra con link de
+          pago. No manejamos contraentrega en efectivo.
         </p>
-        <button
-          type="submit"
-          className="w-full rounded-xl bg-cx-cyan py-3.5 font-display text-sm font-semibold tracking-wide text-cx-bg transition hover:bg-white"
-        >
-          Enviar pedido por WhatsApp
-        </button>
+        <div className="grid gap-2">
+          {WHATSAPP_LINES.map((line, index) => (
+            <button
+              key={line.phone}
+              type="submit"
+              value={line.phone}
+              className={
+                index === 0
+                  ? "w-full rounded-xl bg-cx-cyan px-4 py-3 font-display text-sm font-semibold tracking-wide text-cx-bg transition hover:bg-white"
+                  : "w-full rounded-xl border border-cx-cyan/50 bg-cx-cyan/10 px-4 py-3 font-display text-sm font-semibold tracking-wide text-cx-cyan transition hover:bg-cx-cyan hover:text-cx-bg"
+              }
+            >
+              <span className="block">Enviar pedido a {line.handle}</span>
+              <span className="mt-0.5 block text-xs font-medium">
+                {formatPhone(line.phone)}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
     </form>
   );

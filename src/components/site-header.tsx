@@ -6,7 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { categoryLabel } from "@/lib/format";
 import { useCart } from "@/lib/cart-context";
-import { WHATSAPP_NUMBERS, whatsappLink } from "@/lib/whatsapp";
+import { formatPhone, WHATSAPP_LINES, whatsappLink } from "@/lib/whatsapp";
 
 export function SiteHeader({
   categories,
@@ -61,25 +61,17 @@ export function SiteHeader({
         Garantía directa en componentes y ensambles
         <span className="mx-1.5 text-white/25">|</span>
         Ventas y asesoría:{" "}
-        <a
-          className="text-cx-cyan hover:underline"
-          href={whatsappLink(
-            "Hola ComputerX, quiero asesoría.",
-            WHATSAPP_NUMBERS.primary,
-          )}
-        >
-          {WHATSAPP_NUMBERS.primaryLabel}
-        </a>
-        {" – "}
-        <a
-          className="text-cx-cyan hover:underline"
-          href={whatsappLink(
-            "Hola ComputerX, quiero asesoría.",
-            WHATSAPP_NUMBERS.secondary,
-          )}
-        >
-          {WHATSAPP_NUMBERS.secondaryLabel}
-        </a>
+        {WHATSAPP_LINES.map((line, index) => (
+          <span key={line.phone}>
+            {index > 0 ? " – " : null}
+            <a
+              className="text-cx-cyan hover:underline"
+              href={whatsappLink("Hola ComputerX, quiero asesoría.", line.phone)}
+            >
+              {line.handle} {formatPhone(line.phone)}
+            </a>
+          </span>
+        ))}
       </div>
 
       <div className="border-b border-white/5 bg-[#05070f]/90 backdrop-blur-xl">
@@ -186,14 +178,17 @@ export function SiteHeader({
                 </span>
               ) : null}
             </Link>
-            <a
-              href={whatsappLink("Hola ComputerX, quiero asesoría.")}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-[#25D366] px-3 py-1.5 text-sm font-semibold text-[#05210f]"
-            >
-              WhatsApp
-            </a>
+            {WHATSAPP_LINES.map((line) => (
+              <a
+                key={line.phone}
+                href={whatsappLink("Hola ComputerX, quiero asesoría.", line.phone)}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-[#25D366] px-3 py-1.5 text-sm font-semibold text-[#05210f]"
+              >
+                {line.handle}
+              </a>
+            ))}
           </nav>
         </div>
       </div>

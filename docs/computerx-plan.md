@@ -19,7 +19,7 @@ Next.js 15 + React 19 + TypeScript + Tailwind · Supabase (stubs) · Vercel · C
 
 ## Marca
 
-Navy/negro, cian `#00e5ff`, glow púrpura · Logo X + COMPUTERX · Slogan *Transformando tu vida digital* · IG `@Computerxcol` · FB ComputerX · WA 3005303130 / 3006902653
+Navy/negro, cian `#00e5ff`, glow púrpura · Logo X + COMPUTERX · Slogan *Transformando tu vida digital* · IG `@Computerxcol` · FB ComputerX · WA @ComputerX 3159307284 / @ComputerX2 3332305860
 
 ## Pendiente
 

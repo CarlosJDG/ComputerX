@@ -7,6 +7,7 @@ const RECIPIENTS = [
   "cdelgadog8484@gmail.com",
   "oxcimi146@gmail.com",
   "yasserleo7@gmail.com",
+  "computerxcol@gmail.com",
 ];
 
 const PAYMENT_IDS = new Set(PAYMENT_METHODS.map((method) => method.id));

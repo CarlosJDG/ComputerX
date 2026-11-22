@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LegalLinks } from "@/components/legal-links";
-import { STORE, WHATSAPP_NUMBERS, whatsappLink } from "@/lib/whatsapp";
+import { formatPhone, STORE, WHATSAPP_LINES, whatsappLink } from "@/lib/whatsapp";
 
 export function SiteFooter() {
   return (
@@ -43,28 +43,21 @@ export function SiteFooter() {
               <SocialLink href={STORE.youtube} label={STORE.youtubeHandle} network="YouTube" />
             </li>
           </ul>
-          <p className="mt-4">
-            <a
-              className="text-base text-cx-cyan hover:underline"
-              href={whatsappLink(
-                "Hola ComputerX, quiero información.",
-                WHATSAPP_NUMBERS.primary,
-              )}
-            >
-              {WHATSAPP_NUMBERS.primaryLabel}
-            </a>
-          </p>
-          <p>
-            <a
-              className="text-base text-cx-cyan hover:underline"
-              href={whatsappLink(
-                "Hola ComputerX, quiero información.",
-                WHATSAPP_NUMBERS.secondary,
-              )}
-            >
-              {WHATSAPP_NUMBERS.secondaryLabel}
-            </a>
-          </p>
+          <ul className="mt-4 space-y-2">
+            {WHATSAPP_LINES.map((line) => (
+              <li key={line.phone}>
+                <a
+                  className="text-base text-cx-cyan hover:underline"
+                  href={whatsappLink(
+                    "Hola ComputerX, quiero información.",
+                    line.phone,
+                  )}
+                >
+                  {line.handle} {formatPhone(line.phone)}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="text-base text-cx-muted">
@@ -98,18 +91,25 @@ export function SiteFooter() {
 
         <div className="text-center">
           <p className="mb-3 font-medium text-white">WhatsApp</p>
-          <a
-            href={whatsappLink("Hola ComputerX, quiero información.")}
-            className="inline-block rounded-2xl bg-white p-3"
-          >
-            <Image
-              src="/brand/whatsapp-qr.png"
-              alt="Código QR para escribir a ComputerX por WhatsApp"
-              width={168}
-              height={168}
-              className="h-40 w-40"
-            />
-          </a>
+          <div className="flex flex-wrap justify-center gap-3">
+            {WHATSAPP_LINES.map((line) => (
+              <a
+                key={line.phone}
+                href={whatsappLink("Hola ComputerX, quiero información.", line.phone)}
+                className="inline-block rounded-2xl bg-white p-2 text-center"
+              >
+                <Image
+                  src={line.qr}
+                  alt={`Código QR de ${line.handle}`}
+                  width={128}
+                  height={128}
+                  className="h-28 w-28"
+                />
+                <p className="mt-1 text-sm font-medium text-black">{line.handle}</p>
+                <p className="text-xs text-black/70">{formatPhone(line.phone)}</p>
+              </a>
+            ))}
+          </div>
           <p className="mt-2 text-sm text-cx-muted">Escanéalo con la cámara</p>
         </div>
       </div>

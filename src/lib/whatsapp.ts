@@ -2,8 +2,24 @@ import type { CartItem, PaymentMethodId } from "@/lib/types";
 import { formatCOP } from "@/lib/format";
 import { paymentLabel } from "@/lib/payments";
 
-const PRIMARY = process.env.NEXT_PUBLIC_WHATSAPP_PRIMARY || "3005303130";
-const SECONDARY = process.env.NEXT_PUBLIC_WHATSAPP_SECONDARY || "3159307284";
+export type WhatsAppLine = {
+  phone: string;
+  handle: string;
+  qr: string;
+};
+
+export const WHATSAPP_LINES: readonly WhatsAppLine[] = [
+  {
+    phone: "3159307284",
+    handle: "@ComputerX",
+    qr: "/brand/whatsapp-qr-computerx.png",
+  },
+  {
+    phone: "3332305860",
+    handle: "@ComputerX2",
+    qr: "/brand/whatsapp-qr-computerx2.png",
+  },
+];
 
 export function formatPhone(phone: string): string {
   const digits = phone.replace(/\D/g, "").replace(/^57/, "");
@@ -13,7 +29,10 @@ export function formatPhone(phone: string): string {
   return phone;
 }
 
-export function whatsappLink(message: string, phone = PRIMARY): string {
+export function whatsappLink(
+  message: string,
+  phone = WHATSAPP_LINES[0].phone,
+): string {
   const digits = phone.replace(/\D/g, "");
   const withCountry = digits.startsWith("57") ? digits : `57${digits}`;
   return `https://wa.me/${withCountry}?text=${encodeURIComponent(message)}`;
@@ -67,13 +86,3 @@ export const STORE = {
   youtubeHandle: "@innovateaprendiendo7580",
 };
 
-export const WHATSAPP_NUMBERS = {
-  primary: PRIMARY,
-  secondary: SECONDARY,
-  get primaryLabel() {
-    return formatPhone(PRIMARY);
-  },
-  get secondaryLabel() {
-    return formatPhone(SECONDARY);
-  },
-};

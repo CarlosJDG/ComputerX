@@ -2,7 +2,7 @@ export const LEGAL_PAGES = [
   {
     id: "terminos",
     title: "Términos y condiciones",
-    body: "Los precios y disponibilidad de los productos publicados en ComputerX están sujetos a confirmación al momento de gestionar el pedido por nuestros canales oficiales de WhatsApp (300 530 3130 / 315 930 7284). Los envíos se realizan a nivel nacional desde nuestras sedes en Ocaña y Bogotá mediante transportadoras aliadas aseguradas; el tiempo de entrega depende de la ciudad de destino y la confirmación del pago.",
+    body: "Los precios y disponibilidad de los productos publicados en ComputerX están sujetos a confirmación al momento de gestionar el pedido por nuestros canales oficiales de WhatsApp (@ComputerX 315 930 7284 y @ComputerX2 333 230 5860). Los envíos se realizan a nivel nacional desde nuestras sedes en Ocaña y Bogotá mediante transportadoras aliadas aseguradas; el tiempo de entrega depende de la ciudad de destino y la confirmación del pago.",
   },
   {
     id: "garantia",

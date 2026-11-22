@@ -29,6 +29,24 @@ export function CheckoutForm() {
       items,
     });
     const url = whatsappLink(message);
+    fetch("/api/pedido", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customerName: name.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        address: address.trim(),
+        payment,
+        notes: notes.trim(),
+        items: items.map((item) => ({
+          name: item.name,
+          price: item.price,
+          qty: item.qty,
+        })),
+      }),
+      keepalive: true,
+    }).catch(() => undefined);
     clear();
     window.open(url, "_blank", "noopener,noreferrer");
   }

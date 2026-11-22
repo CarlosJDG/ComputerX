@@ -155,9 +155,8 @@ export function CheckoutForm() {
           />
         </label>
         <p className="rounded-xl border border-cx-purple/30 bg-cx-purple/10 px-3 py-3 text-xs leading-relaxed text-cx-muted">
-          Al confirmar se abre WhatsApp con tu pedido. Te enviamos los datos de
-          Nequi, Daviplata, llaves Bre-B, Nu o bancos. La tarjeta se cobra con
-          link de pago, no con datáfono. No manejamos contraentrega en efectivo.
+          Al confirmar se abre WhatsApp con tu pedido. La tarjeta se cobra con
+          link de pago. No manejamos contraentrega en efectivo.
         </p>
         <button
           type="submit"

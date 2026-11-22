@@ -42,7 +42,7 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="font-display text-lg font-semibold text-cx-cyan">
           {formatCOP(product.price)}
         </p>
-        <div className="mt-auto flex flex-col gap-2 pt-1">
+        <div className="flex flex-col gap-2 pt-1">
           <AddToCartButton
             product={product}
             label="Añadir al carrito"

@@ -14,7 +14,7 @@ export default function CarritoPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-cx-muted">
           Revisa tu pedido y envíalo por WhatsApp. Te confirmamos disponibilidad
-          y te pasamos los datos de Nequi, Daviplata, llaves Bre-B, Nu, bancos
+          y te pasamos los datos de Nequi, Daviplata, llaves Bre-B, bancos
           o el link de tarjeta.
         </p>
       </div>

@@ -1,19 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CategoryNav } from "@/components/category-nav";
 import { HeroCarousel } from "@/components/hero-carousel";
+import { LicenseList } from "@/components/license-list";
 import { ProductCard } from "@/components/product-card";
+import { TutorialGrid } from "@/components/tutorial-grid";
 import { formatCOP } from "@/lib/format";
-import { CIVIL_SERVICES, LICENSES, STORE_SERVICES } from "@/lib/offerings";
-import { getFeaturedProducts } from "@/lib/products";
-import { TUTORIALS, youtubeId } from "@/lib/tutorials";
+import { CIVIL_SERVICES, STORE_SERVICES } from "@/lib/offerings";
+import { getCategoryCounts, getFeaturedProducts } from "@/lib/products";
+import { YOUTUBE_CHANNEL } from "@/lib/tutorials";
 import { PAYMENT_METHODS } from "@/lib/payments";
 import { whatsappLink } from "@/lib/whatsapp";
 
 const TRUST = [
-  { title: "Envíos a toda Colombia", text: "Despacho coordinado y asegurado." },
-  { title: "Productos 100% originales", text: "Equipos y componentes de marca." },
-  { title: "Garantía directa", text: "La responde ComputerX con tu factura." },
-  { title: "Varios medios de pago", text: "Nequi, Daviplata, llaves, bancos y link." },
+  {
+    title: "Envíos seguros y nacionales",
+    text: "Despachos coordinados a todo el país.",
+  },
+  {
+    title: "Garantía de originalidad",
+    text: "Componentes y equipos 100% legales.",
+  },
+  {
+    title: "Soporte y garantía directa",
+    text: "Respaldo local ágil con tu factura.",
+  },
+  {
+    title: "Múltiples medios de pago",
+    text: "Nequi, Daviplata, transferencias y PSE.",
+  },
 ];
 
 export default function HomePage() {
@@ -21,7 +36,10 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16">
-      <HeroCarousel />
+      <div className="grid items-start gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <CategoryNav categories={getCategoryCounts()} current="" query="" />
+        <HeroCarousel />
+      </div>
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {TRUST.map((item) => (
@@ -73,12 +91,16 @@ export default function HomePage() {
               key={service.title}
               className="overflow-hidden rounded-2xl border border-cx-cyan/25 bg-cx-panel/70"
             >
-              <div className="relative h-40">
+                <div className="relative h-40">
                 <Image
                   src={service.image}
                   alt={service.imageAlt}
                   fill
-                  className="object-contain bg-black/30 p-4"
+                  className={
+                    service.fit === "cover"
+                      ? "object-cover"
+                      : "object-contain bg-black/30 p-4"
+                  }
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
@@ -127,8 +149,18 @@ export default function HomePage() {
           {CIVIL_SERVICES.map((service) => (
             <article
               key={service.title}
-              className="rounded-2xl border border-white/10 bg-gradient-to-br from-cx-panel to-cx-purple/10 p-5"
+              className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cx-panel to-cx-purple/10"
             >
+              <div className="relative h-40">
+                <Image
+                  src="/brand/servicio-ingenieria.jpg"
+                  alt={`Imagen de ${service.title}`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+              </div>
+              <div className="p-5">
               <h3 className="font-display text-lg text-white">{service.title}</h3>
               <p className="mt-3 font-display text-2xl text-cx-cyan">
                 {formatCOP(service.price)}
@@ -144,111 +176,62 @@ export default function HomePage() {
               >
                 Cotizar por WhatsApp
               </a>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="licencias" className="scroll-mt-36 space-y-6">
-        <div>
-          <h2 className="font-display text-2xl font-semibold tracking-wide sm:text-3xl">
-            Licencias y activaciones
-          </h2>
-          <p className="mt-2 max-w-2xl text-cx-muted">
-            Instalación y activación de Windows, Office y programas de diseño.
-            El pedido se coordina por WhatsApp.
-          </p>
+      <section id="licencias" className="scroll-mt-36 space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs tracking-[0.18em] text-cx-cyan uppercase">
+              Categoría
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-semibold tracking-wide sm:text-3xl">
+              Licencias y activaciones
+            </h2>
+            <p className="mt-2 max-w-2xl text-cx-muted">
+              Instalación y activación de Windows, Office y programas de diseño.
+            </p>
+          </div>
+          <Link href="/licencias" className="text-sm text-cx-cyan hover:underline">
+            Ver la categoría
+          </Link>
         </div>
-        <ul className="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-cx-panel/40">
-          {LICENSES.map((item) => (
-            <li
-              key={item.name}
-              className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5"
-            >
-              <div>
-                <p className="font-medium text-white">{item.name}</p>
-                <p className="text-sm text-cx-muted">{item.detail}</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <p className="font-display text-lg text-cx-cyan">
-                  {item.price === null ? "Consultar" : formatCOP(item.price)}
-                </p>
-                <a
-                  href={whatsappLink(
-                    `Hola ComputerX, quiero ${item.name} (${item.detail}).`,
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-xl border border-white/15 px-3 py-2 text-sm text-white hover:border-cx-cyan/40"
-                >
-                  Pedir
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <LicenseList />
       </section>
 
-      <section id="tutoriales" className="scroll-mt-36 space-y-6">
-        <div>
-          <h2 className="font-display text-2xl font-semibold tracking-wide sm:text-3xl">
-            Tutoriales y consejos
-          </h2>
-          <p className="mt-2 max-w-2xl text-cx-muted">
-            Videos del canal: armados, mantenimiento y tips. Si buscas uno en
-            especial, escríbenos y te lo pasamos.
-          </p>
-        </div>
-        {TUTORIALS.length === 0 ? (
+      <section id="tutoriales" className="scroll-mt-36 space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs tracking-[0.18em] text-cx-cyan uppercase">
+              Categoría
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-semibold tracking-wide sm:text-3xl">
+              Tutoriales y consejos
+            </h2>
+            <p className="mt-2 max-w-2xl text-cx-muted">
+              Videos recomendados del canal.
+            </p>
+          </div>
           <a
-            href={whatsappLink(
-              "Hola ComputerX, quiero un tutorial o consejo del canal.",
-            )}
+            href={YOUTUBE_CHANNEL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex rounded-xl bg-cx-cyan px-5 py-3 text-sm font-semibold text-cx-bg"
+            className="text-base text-cx-cyan hover:underline"
           >
-            Pedir un tutorial
+            Canal de YouTube
           </a>
-        ) : (
-          <div className="grid gap-4 md:grid-cols-2">
-            {TUTORIALS.map((video) => {
-              const id = youtubeId(video.url);
-              return (
-                <article
-                  key={video.url}
-                  className="overflow-hidden rounded-2xl border border-white/10 bg-black/30"
-                >
-                  {id ? (
-                    <iframe
-                      className="aspect-video w-full"
-                      src={`https://www.youtube-nocookie.com/embed/${id}`}
-                      title={video.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  ) : null}
-                  <a
-                    href={video.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block px-4 py-3 text-cx-cyan hover:underline"
-                  >
-                    {video.title}
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-        )}
+        </div>
+        <TutorialGrid />
       </section>
 
       <section id="pagos" className="scroll-mt-36 space-y-4">
         <h2 className="font-display text-2xl font-semibold">Medios de pago</h2>
         <p className="max-w-2xl text-sm leading-relaxed text-cx-muted">
-          Priorizamos Nequi y Daviplata. Llaves y Bre-B son el mismo medio. Nu
-          va aparte de los bancos. La tarjeta se paga con link, sin datáfono.
-          No hacemos contraentrega en efectivo.
+          Nequi, Daviplata, llaves Bre-B, bancos —incluida cuenta Nu— y tarjeta
+          por link de pago. No hacemos contraentrega en efectivo.
         </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {PAYMENT_METHODS.map((method) => (
@@ -270,11 +253,13 @@ export default function HomePage() {
       </section>
 
       <section id="garantia" className="scroll-mt-36 rounded-2xl border border-white/10 bg-cx-panel/40 p-6">
-        <h2 className="font-display text-2xl font-semibold">Garantía directa</h2>
+        <h2 className="font-display text-2xl font-semibold">
+          Soporte y Garantía Directa
+        </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-cx-muted">
-          La garantía de componentes, ensambles y equipos se gestiona con
-          ComputerX presentando la factura. Conserva factura y empaque. Atendemos
-          desde Ocaña y Bogotá, con envíos al resto del país.
+          Respaldamos tus equipos y componentes directamente desde Ocaña y
+          Bogotá con cobertura nacional. Presenta tu factura y conserva los
+          empaques originales para una gestión rápida y ágil.
         </p>
       </section>
     </div>

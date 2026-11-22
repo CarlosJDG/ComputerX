@@ -47,7 +47,7 @@ export default async function CatalogoPage({ searchParams }: Props) {
             una categoría.
           </p>
         ) : (
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-3 xl:gap-4">
+          <div className="grid grid-cols-2 items-start gap-3 self-start xl:grid-cols-3 xl:gap-4">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

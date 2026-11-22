@@ -8,12 +8,12 @@ export const PAYMENT_METHODS: {
   {
     id: "nequi",
     label: "Nequi",
-    hint: "Transferencia a Nequi. Te confirmamos el número por WhatsApp.",
+    hint: "Transferencia a Nequi.",
   },
   {
     id: "daviplata",
     label: "Daviplata",
-    hint: "Transferencia a Daviplata. Te enviamos los datos por WhatsApp.",
+    hint: "Transferencia a Daviplata.",
   },
   {
     id: "llaves",
@@ -21,19 +21,14 @@ export const PAYMENT_METHODS: {
     hint: "Es el mismo medio: llave Bre-B para pago inmediato.",
   },
   {
-    id: "nu",
-    label: "Nu",
-    hint: "Transferencia a cuenta Nu. No es una transferencia bancaria tradicional.",
-  },
-  {
     id: "transferencia",
     label: "Bancos",
-    hint: "Transferencia a cuenta bancaria. Te pasamos los datos por WhatsApp.",
+    hint: "Transferencia bancaria, incluida cuenta Nu.",
   },
   {
     id: "tarjeta",
     label: "Tarjeta por link",
-    hint: "Crédito o débito solo con link de pago. No tenemos datáfono.",
+    hint: "Crédito o débito solo con link de pago.",
   },
   {
     id: "sistecredito",

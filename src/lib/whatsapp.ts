@@ -63,6 +63,8 @@ export const STORE = {
   facebookHandle: "ComputerXcol",
   tiktok: "https://www.tiktok.com/@computerxcol",
   tiktokHandle: "@computerxcol",
+  youtube: "https://www.youtube.com/@innovateaprendiendo7580",
+  youtubeHandle: "@innovateaprendiendo7580",
 };
 
 export const WHATSAPP_NUMBERS = {

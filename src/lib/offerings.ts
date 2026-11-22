@@ -3,6 +3,7 @@ export type StoreService = {
   text: string;
   image: string;
   imageAlt: string;
+  fit?: "cover" | "contain";
   cta: string;
   price?: number;
   message?: string;
@@ -21,8 +22,9 @@ export const STORE_SERVICES: StoreService[] = [
   {
     title: "Mantenimiento",
     text: "Diagnóstico, limpieza, cambio de pasta térmica y recuperación de equipos.",
-    image: "/products/80.webp",
-    imageAlt: "Componentes de computador",
+    image: "/brand/servicio-mantenimiento.jpg",
+    imageAlt: "Técnico realizando mantenimiento de un portátil",
+    fit: "cover" as const,
     cta: "Agendar revisión",
     message: "Hola ComputerX, quiero agendar una revisión de mi equipo.",
   },
@@ -30,8 +32,9 @@ export const STORE_SERVICES: StoreService[] = [
     title: "Optimización de tu equipo",
     text: "Dejamos el equipo más ágil: sistema, arranque y programas que estorban.",
     price: 50000,
-    image: "/products/78.webp",
-    imageAlt: "Portátil en mantenimiento",
+    image: "/brand/servicio-software.jpg",
+    imageAlt: "Optimización del sistema y programas",
+    fit: "cover" as const,
     cta: "Agendar optimización",
     message: "Hola ComputerX, quiero la optimización de equipo por $50.000.",
   },

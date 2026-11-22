@@ -28,8 +28,9 @@ const SLIDES = [
     kicker: "Soporte técnico",
     title: "Mantenimiento y soporte técnico especializado",
     text: "Diagnóstico, limpieza, upgrades y recuperación de computadores y portátiles.",
-    image: "/products/78.webp",
-    imageAlt: "Portátil gamer",
+    image: "/brand/servicio-mantenimiento.jpg",
+    imageAlt: "Mantenimiento técnico de un portátil",
+    cover: true,
     primary: {
       label: "Agendar revisión",
       href: whatsappLink(
@@ -59,8 +60,9 @@ const SLIDES = [
     kicker: "Ingeniería civil",
     title: "Renders 3D y planos por metro cuadrado",
     text: "Renders, planos estructurales y arquitectónicos. Cotizas el metraje por WhatsApp.",
-    image: "/products/111.png",
-    imageAlt: "Monitor para revisión de planos",
+    image: "/brand/servicio-ingenieria.jpg",
+    imageAlt: "Render 3D y planos de una vivienda",
+    cover: true,
     primary: {
       label: "Cotizar un plano",
       href: whatsappLink(
@@ -74,8 +76,9 @@ const SLIDES = [
     kicker: "Software",
     title: "Office, AutoCAD, Revit y más",
     text: "Activación e instalación de Windows, Office y programas de diseño. Te confirmamos por WhatsApp.",
-    image: "/products/18.webp",
-    imageAlt: "Procesador para estaciones de trabajo",
+    image: "/brand/servicio-software.jpg",
+    imageAlt: "Activación de Windows, Office y programas de diseño",
+    cover: true,
     primary: {
       label: "Consultar una licencia",
       href: whatsappLink(
@@ -107,7 +110,7 @@ export function HeroCarousel() {
 
   return (
     <section
-      className="relative -mx-4 overflow-hidden sm:-mx-6"
+      className="relative overflow-hidden"
       aria-roledescription="carrusel"
       aria-label="Promociones ComputerX"
     >
@@ -164,14 +167,22 @@ export function HeroCarousel() {
             </div>
           </div>
 
-          <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-[2rem] border border-white/10 bg-white">
+          <div
+            className={`relative mx-auto w-full max-w-md overflow-hidden rounded-[2rem] border border-white/10 ${
+              "cover" in slide && slide.cover
+                ? "aspect-[4/3] bg-black"
+                : "aspect-square bg-white"
+            }`}
+          >
             <Image
               key={slide.image}
               src={slide.image}
               alt={slide.imageAlt}
               fill
               priority={index === 0}
-              className="object-contain p-6"
+              className={
+                "cover" in slide && slide.cover ? "object-cover" : "object-contain p-6"
+              }
               sizes="(max-width: 1024px) 80vw, 420px"
             />
           </div>

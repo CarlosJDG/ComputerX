@@ -26,6 +26,5 @@ export type PaymentMethodId =
   | "sistecredito"
   | "nequi"
   | "daviplata"
-  | "nu"
   | "transferencia"
   | "llaves";

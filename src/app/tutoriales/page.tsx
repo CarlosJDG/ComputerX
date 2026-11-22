@@ -3,6 +3,9 @@ import { YOUTUBE_CHANNEL } from "@/lib/tutorials";
 
 export const metadata = {
   title: "Tutoriales y consejos",
+  description:
+    "Tutoriales y consejos de ComputerX para cuidar tu PC y tus equipos.",
+  alternates: { canonical: "/tutoriales" },
 };
 
 export default function TutorialesPage() {

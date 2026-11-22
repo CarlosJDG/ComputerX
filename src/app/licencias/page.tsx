@@ -2,6 +2,9 @@ import { LicenseList } from "@/components/license-list";
 
 export const metadata = {
   title: "Licencias y activaciones",
+  description:
+    "Licencias de Windows, Office y programas de diseño en ComputerX. Activación por WhatsApp. Ocaña y Bogotá.",
+  alternates: { canonical: "/licencias" },
 };
 
 export default function LicenciasPage() {

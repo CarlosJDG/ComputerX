@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CategoryNav } from "@/components/category-nav";
@@ -11,6 +12,10 @@ import { getCategoryCounts, getFeaturedProducts } from "@/lib/products";
 import { YOUTUBE_CHANNEL } from "@/lib/tutorials";
 import { PAYMENT_METHODS } from "@/lib/payments";
 import { whatsappLink } from "@/lib/whatsapp";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const TRUST = [
   {

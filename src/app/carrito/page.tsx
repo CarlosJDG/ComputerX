@@ -3,6 +3,7 @@ import { CheckoutForm } from "@/components/checkout-form";
 
 export const metadata = {
   title: "Carrito y pedido",
+  robots: { index: false, follow: false },
 };
 
 export default function CarritoPage() {

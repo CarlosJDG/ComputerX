@@ -1,15 +1,36 @@
+import type { Metadata } from "next";
 import { CategoryNav } from "@/components/category-nav";
 import { ProductCard } from "@/components/product-card";
 import { categoryLabel } from "@/lib/format";
 import { getCategoryCounts, searchProducts } from "@/lib/products";
 
-export const metadata = {
-  title: "Catálogo",
-};
-
 type Props = {
   searchParams: Promise<{ categoria?: string; q?: string }>;
 };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { categoria, q } = await searchParams;
+  const query = (q ?? "").trim();
+  if (query) {
+    return {
+      title: "Catálogo",
+      robots: { index: false, follow: true },
+    };
+  }
+  const named = categoria && categoria !== "todas";
+  const label = named ? categoryLabel(categoria) : "Catálogo";
+  return {
+    title: label,
+    description: named
+      ? `${label} en ComputerX. Equipos y repuestos con pedido por WhatsApp. Ocaña y Bogotá.`
+      : "Catálogo ComputerX. PCs, componentes, celulares y repuestos. Pedidos por WhatsApp. Ocaña y Bogotá.",
+    alternates: {
+      canonical: named
+        ? `/catalogo?categoria=${encodeURIComponent(categoria)}`
+        : "/catalogo",
+    },
+  };
+}
 
 export default async function CatalogoPage({ searchParams }: Props) {
   const { categoria, q } = await searchParams;

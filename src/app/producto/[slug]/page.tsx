@@ -9,6 +9,7 @@ import {
   getProductBySlug,
   getProductsByCategory,
 } from "@/lib/products";
+import { productJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,9 +21,17 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return { title: "Producto" };
+  const description = product.description.slice(0, 160);
   return {
     title: product.name,
-    description: product.description.slice(0, 160),
+    description,
+    alternates: { canonical: `/producto/${product.slug}` },
+    openGraph: {
+      title: product.name,
+      description,
+      url: `/producto/${product.slug}`,
+      images: product.image ? [{ url: product.image }] : undefined,
+    },
   };
 }
 
@@ -37,6 +46,10 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div className="space-y-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)) }}
+      />
       <div className="text-sm text-cx-muted">
         <Link href="/catalogo" className="hover:text-cx-cyan">
           Catálogo

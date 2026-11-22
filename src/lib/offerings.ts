@@ -61,16 +61,19 @@ export const CIVIL_SERVICES = [
     title: "Renders 3D",
     price: 25000,
     unit: "por metro cuadrado",
+    image: "/brand/servicio-ingenieria.jpg",
   },
   {
     title: "Planos estructurales",
     price: 8000,
     unit: "por metro cuadrado",
+    image: "/brand/plano-estructural.png",
   },
   {
     title: "Planos arquitectónicos",
     price: 12000,
     unit: "por metro cuadrado",
+    image: "/brand/plano-arquitectonico.png",
   },
 ] as const;
 

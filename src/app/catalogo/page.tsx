@@ -1,12 +1,29 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { CatalogSort } from "@/components/catalog-sort";
 import { CategoryNav } from "@/components/category-nav";
 import { ProductCard } from "@/components/product-card";
 import { categoryLabel } from "@/lib/format";
 import { getCategoryCounts, searchProducts } from "@/lib/products";
+import type { Product } from "@/lib/types";
 
 type Props = {
-  searchParams: Promise<{ categoria?: string; q?: string }>;
+  searchParams: Promise<{ categoria?: string; q?: string; orden?: string }>;
 };
+
+function sortProducts(products: Product[], orden: string): Product[] {
+  const list = [...products];
+  if (orden === "az") {
+    list.sort((a, b) => a.name.localeCompare(b.name, "es"));
+  } else if (orden === "za") {
+    list.sort((a, b) => b.name.localeCompare(a.name, "es"));
+  } else if (orden === "precio-desc") {
+    list.sort((a, b) => b.price - a.price || a.name.localeCompare(b.name, "es"));
+  } else if (orden === "precio-asc") {
+    list.sort((a, b) => a.price - b.price || a.name.localeCompare(b.name, "es"));
+  }
+  return list;
+}
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { categoria, q } = await searchParams;
@@ -33,10 +50,11 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function CatalogoPage({ searchParams }: Props) {
-  const { categoria, q } = await searchParams;
+  const { categoria, q, orden } = await searchParams;
   const query = (q ?? "").trim();
+  const sort = orden ?? "";
   const categories = getCategoryCounts();
-  const products = searchProducts(query, categoria);
+  const products = sortProducts(searchProducts(query, categoria), sort);
   const title =
     categoria && categoria !== "todas"
       ? categoryLabel(categoria)
@@ -44,22 +62,28 @@ export default async function CatalogoPage({ searchParams }: Props) {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-semibold tracking-wide">
-          Catálogo
-        </h1>
-        <p className="mt-2 text-cx-muted">
-          {title}
-          {query ? ` · “${query}”` : ""} · {products.length} producto
-          {products.length === 1 ? "" : "s"}
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-display text-3xl font-semibold tracking-wide">
+            Catálogo
+          </h1>
+          <p className="mt-2 text-cx-muted">
+            {title}
+            {query ? ` · “${query}”` : ""} · {products.length} producto
+            {products.length === 1 ? "" : "s"}
+          </p>
+        </div>
+        <Suspense>
+          <CatalogSort />
+        </Suspense>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
         <CategoryNav
           categories={categories}
           current={categoria && categoria !== "todas" ? categoria : ""}
           query={query}
+          orden={sort}
         />
 
         {products.length === 0 ? (

@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { CartProvider } from "@/lib/cart-context";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getCategoryCounts } from "@/lib/products";
 import { SITE_URL, storeJsonLd } from "@/lib/seo";
 import "./globals.css";
 
@@ -64,7 +63,7 @@ export default function RootLayout({
               <div className="h-28 border-b border-white/5 bg-[#05070f]" />
             }
           >
-            <SiteHeader categories={getCategoryCounts()} />
+            <SiteHeader />
           </Suspense>
           <main className="mx-auto min-h-[70vh] max-w-6xl px-4 py-8 sm:px-6">
             {children}

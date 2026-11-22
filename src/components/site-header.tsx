@@ -3,26 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useEffect, useRef, useState } from "react";
-import { categoryLabel } from "@/lib/format";
+import { FormEvent, useEffect, useState } from "react";
 import { useCart } from "@/lib/cart-context";
 import { formatPhone, WHATSAPP_LINES, whatsappLink } from "@/lib/whatsapp";
 
-export function SiteHeader({
-  categories,
-}: {
-  categories: { category: string; count: number }[];
-}) {
+export function SiteHeader() {
   const pathname = usePathname();
   const params = useSearchParams();
   const router = useRouter();
   const { count } = useCart();
-  const [open, setOpen] = useState(false);
   const [showCount, setShowCount] = useState(false);
   const [query, setQuery] = useState(params.get("q") ?? "");
-  const menuRef = useRef<HTMLDivElement>(null);
   const currentQuery = params.get("q") ?? "";
-  const searchKey = params.toString();
 
   useEffect(() => {
     setShowCount(true);
@@ -31,19 +23,6 @@ export function SiteHeader({
   useEffect(() => {
     setQuery(currentQuery);
   }, [currentQuery]);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname, searchKey]);
-
-  useEffect(() => {
-    if (!open) return;
-    function onPointer(event: MouseEvent) {
-      if (!menuRef.current?.contains(event.target as Node)) setOpen(false);
-    }
-    document.addEventListener("mousedown", onPointer);
-    return () => document.removeEventListener("mousedown", onPointer);
-  }, [open]);
 
   function onSearch(event: FormEvent) {
     event.preventDefault();
@@ -128,41 +107,6 @@ export function SiteHeader({
           </form>
 
           <nav className="ml-auto flex items-center gap-1 sm:gap-2">
-            <div className="relative" ref={menuRef}>
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-haspopup="true"
-                onClick={() => setOpen((value) => !value)}
-                className={`rounded-md px-2.5 py-1.5 text-sm transition ${
-                  pathname.startsWith("/catalogo")
-                    ? "text-cx-cyan"
-                    : "text-cx-muted hover:text-white"
-                }`}
-              >
-                Categorías
-              </button>
-              {open ? (
-                <div className="fixed inset-x-4 top-36 z-50 max-h-[70vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#0b1224] p-2 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80">
-                  <Link
-                    href="/catalogo"
-                    className="block rounded-lg px-3 py-2 text-sm text-cx-cyan hover:bg-white/5"
-                  >
-                    Ver todo el catálogo
-                  </Link>
-                  {categories.map((item) => (
-                    <Link
-                      key={item.category}
-                      href={`/catalogo?categoria=${encodeURIComponent(item.category)}`}
-                      className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-white/90 hover:bg-white/5"
-                    >
-                      <span>{categoryLabel(item.category)}</span>
-                      <span className="text-xs text-cx-muted">{item.count}</span>
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-            </div>
             <Link
               href="/#servicios"
               className="rounded-md px-2.5 py-1.5 text-sm text-cx-muted transition hover:text-white"

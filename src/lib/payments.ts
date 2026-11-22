@@ -23,7 +23,7 @@ export const PAYMENT_METHODS: {
   {
     id: "transferencia",
     label: "Bancos",
-    hint: "Transferencia bancaria, incluida cuenta Nu.",
+    hint: "Transferencia bancaria.",
   },
   {
     id: "tarjeta",

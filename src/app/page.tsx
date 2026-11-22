@@ -41,8 +41,8 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16">
-      <div className="grid items-start gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
-        <CategoryNav categories={getCategoryCounts()} current="" query="" />
+      <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <CategoryNav categories={getCategoryCounts()} current="" query="" fitHero />
         <HeroCarousel />
       </div>
 
@@ -158,7 +158,7 @@ export default function HomePage() {
             >
               <div className="relative h-40">
                 <Image
-                  src="/brand/servicio-ingenieria.jpg"
+                  src={service.image}
                   alt={`Imagen de ${service.title}`}
                   fill
                   className="object-cover"
@@ -235,8 +235,8 @@ export default function HomePage() {
       <section id="pagos" className="scroll-mt-36 space-y-4">
         <h2 className="font-display text-2xl font-semibold">Medios de pago</h2>
         <p className="max-w-2xl text-sm leading-relaxed text-cx-muted">
-          Nequi, Daviplata, llaves Bre-B, bancos —incluida cuenta Nu— y tarjeta
-          por link de pago. No hacemos contraentrega en efectivo.
+          Nequi, Daviplata, llaves Bre-B, bancos y tarjeta por link de pago.
+          No hacemos contraentrega en efectivo.
         </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {PAYMENT_METHODS.map((method) => (

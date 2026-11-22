@@ -28,14 +28,14 @@ export function getProductsByCategory(category?: string | null): Product[] {
 }
 
 const FEATURED_CATEGORIES = [
-  "PC ESCRITORIO",
-  "PORTATIL",
-  "TARJETA DE VIDEO",
-  "PROCESADOR",
-  "MONITORES",
-  "DISCO DURO INTERNO",
-  "MEMORIA RAM",
-  "CELULARES",
+  "Computadores y Portátiles",
+  "Componentes de PC",
+  "Monitores y Pantallas",
+  "Almacenamiento",
+  "Celulares y Movilidad",
+  "Periféricos y Audio",
+  "Consolas y Gaming",
+  "Electrodomésticos y Hogar",
 ];
 
 /** Una referencia por línea (torre, portátil, componentes, monitor, un celular). */

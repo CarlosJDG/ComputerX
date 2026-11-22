@@ -21,7 +21,7 @@ const SLIDES = [
     },
     secondary: {
       label: "Ver PCs armados",
-      href: "/catalogo?categoria=PC%20ESCRITORIO",
+      href: "/catalogo?categoria=Computadores%20y%20Port%C3%A1tiles",
     },
   },
   {
@@ -48,12 +48,12 @@ const SLIDES = [
     imageAlt: "Tarjeta gráfica",
     primary: {
       label: "Ver tarjetas gráficas",
-      href: "/catalogo?categoria=TARJETA%20DE%20VIDEO",
+      href: "/catalogo?categoria=Componentes%20de%20PC",
       external: false,
     },
     secondary: {
       label: "Ver procesadores",
-      href: "/catalogo?categoria=PROCESADOR",
+      href: "/catalogo?categoria=Componentes%20de%20PC",
     },
   },
   {

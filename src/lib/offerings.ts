@@ -44,7 +44,7 @@ export const STORE_SERVICES: StoreService[] = [
     image: "/products/18.webp",
     imageAlt: "Procesador",
     cta: "Ver componentes",
-    href: "/catalogo?categoria=TARJETA%20DE%20VIDEO",
+    href: "/catalogo?categoria=Componentes%20de%20PC",
   },
   {
     title: "Celulares: venta y reparación",
@@ -52,7 +52,7 @@ export const STORE_SERVICES: StoreService[] = [
     image: "/products/6.webp",
     imageAlt: "Celular",
     cta: "Ver celulares",
-    href: "/catalogo?categoria=CELULARES",
+    href: "/catalogo?categoria=Celulares%20y%20Movilidad",
   },
 ];
 
